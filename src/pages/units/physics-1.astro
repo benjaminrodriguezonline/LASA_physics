@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const units = [
+  { num: 1, title: 'Kinematics', topics: 'Position, velocity, acceleration; 1D & 2D motion; projectiles.' },
+  { num: 2, title: 'Force and Translational Dynamics', topics: 'Newton\'s laws, free-body diagrams, friction.' },
+  { num: 3, title: 'Work, Energy, and Power', topics: 'Work–energy theorem; conservation of energy; power.' },
+  { num: 4, title: 'Linear Momentum', topics: 'Impulse, conservation of momentum, collisions.' },
+  { num: 5, title: 'Torque and Rotational Dynamics', topics: 'Rotational kinematics, torque, moment of inertia.' },
+  { num: 6, title: 'Energy and Momentum of Rotating Systems', topics: 'Rotational KE, angular momentum, conservation.' },
+  { num: 7, title: 'Oscillations', topics: 'Simple harmonic motion: springs and pendulums.' },
+  { num: 8, title: 'Fluids', topics: 'Density, pressure, buoyancy, continuity, Bernoulli.' },
+];
+---
+
+<BaseLayout title="AP Physics 1 Units" active="units">
+  <div class="container my-5">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/units/">Units</a></li>
+        <li class="breadcrumb-item active" aria-current="page">AP Physics 1</li>
+      </ol>
+    </nav>
+
+    <div class="section-header">
+      <div class="label-tag">AP Physics 1 &middot; Algebra-based</div>
+      <h1>Unit Overview</h1>
+      <p>Aligned to the current College Board CED.</p>
+    </div>
+
+    {units.map((u) => (
+      <a href="#" class="card-link">
+        <div class="unit-card">
+          <div class="unit-card-header">
+            <span class="unit-num">{u.num}</span>
+            <h2>{u.title}</h2>
+            <span class="unit-card-arrow">&rarr;</span>
+          </div>
+          <div class="unit-card-body">{u.topics}</div>
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

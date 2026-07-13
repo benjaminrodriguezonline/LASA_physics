@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const groups = [
+  {
+    name: 'Official College Board',
+    items: [
+      { label: 'AP Physics 1 Course & Exam Description (CED)', href: '#' },
+      { label: 'AP Physics 2 Course & Exam Description (CED)', href: '#' },
+      { label: 'AP Physics C: Mechanics CED', href: '#' },
+      { label: 'AP Physics C: E&M CED', href: '#' },
+      { label: 'Past free-response questions', href: '#' },
+    ],
+  },
+  {
+    name: 'Practice problems & videos',
+    items: [
+      { label: 'Khan Academy — AP Physics 1', href: '#' },
+      { label: 'Khan Academy — AP Physics 2', href: '#' },
+      { label: 'Flipping Physics video index', href: '#' },
+      { label: 'Physics Classroom problem sets', href: '#' },
+    ],
+  },
+  {
+    name: 'Reference',
+    items: [
+      { label: 'AP Physics 1 & 2 equation sheet', href: '#' },
+      { label: 'AP Physics C equation sheet', href: '#' },
+      { label: 'Lab safety guidelines', href: '#' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Resources | AP Physics" active="resources">
+  <div class="container my-5">
+    <div class="section-header">
+      <div class="label-tag">Study Materials</div>
+      <h1>Resources</h1>
+      <p>
+        Curated outside materials for practice, review, and reference. Replace the placeholder links with
+        your preferred sources.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      {groups.map((g) => (
+        <div class="col-md-4">
+          <div class="resource-card">
+            <div class="resource-card-header">
+              <h2>{g.name}</h2>
+            </div>
+            <div class="resource-card-body">
+              {g.items.map((it) => (
+                <a href={it.href} class="resource-link">
+                  <span class="link-arrow">&#8599;</span>
+                  {it.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

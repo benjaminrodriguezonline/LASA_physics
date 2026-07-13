@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const courses = [
+  { href: '/units/physics-1/', badge: 'P1', title: 'AP Physics 1', desc: 'Algebra-based mechanics, energy, momentum, rotation, SHM, waves.' },
+  { href: '/units/physics-2/', badge: 'P2', title: 'AP Physics 2', desc: 'Algebra-based thermo, E&M, optics, modern physics.' },
+  { href: '/units/physics-c-mechanics/', badge: 'CM', title: 'AP Physics C: Mechanics', desc: 'Calculus-based mechanics.' },
+  { href: '/units/physics-c-em/', badge: 'CE', title: 'AP Physics C: E&M', desc: 'Calculus-based electricity & magnetism.' },
+];
+---
+
+<BaseLayout title="Units | AP Physics" active="units">
+  <div class="container my-5">
+    <div class="section-header">
+      <div class="label-tag">Course Catalog</div>
+      <h1>All units, by course</h1>
+      <p>Pick a course to see its unit list.</p>
+    </div>
+
+    <div class="row g-4">
+      {courses.map((c) => (
+        <div class="col-md-6">
+          <a href={c.href} class="card-link">
+            <div class="editorial-card">
+              <div class="editorial-card-header">
+                <span class="editorial-badge">{c.badge}</span>
+                <h2>{c.title}</h2>
+              </div>
+              <div class="editorial-card-body">
+                <p>{c.desc}</p>
+                <span class="card-cta">View units &rarr;</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

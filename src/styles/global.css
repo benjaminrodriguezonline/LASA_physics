@@ -1,0 +1,628 @@
+/* ── Design tokens ── */
+:root {
+  --navy:           #162235;
+  --gold:           #d4a344;
+  --parchment:      #f8f6f1;
+  --parchment-dark: #f0ede7;
+  --cream:          #f5f0e8;
+  --border:         #e2ddd4;
+  --steel:          #6a8fa8;
+  --red:            #b85c5c;
+  --text:           #1c2b3a;
+  --text-muted:     #8fa3b8;
+  --text-link:      #334a5e;
+}
+
+/* ── Base ── */
+body {
+  background-color: var(--parchment);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text);
+}
+
+h1, h2, h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+a {
+  color: var(--text-link);
+}
+
+a:hover {
+  color: var(--navy);
+}
+
+/* ── Navbar ── */
+.navbar {
+  background-color: var(--navy) !important;
+  border-bottom: 1px solid rgba(212, 163, 68, 0.12);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.navbar-brand {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  color: var(--cream) !important;
+  letter-spacing: 0.01em;
+  font-size: 1.1rem;
+}
+
+.navbar-brand .brand-mark {
+  color: var(--gold);
+}
+
+.nav-link {
+  color: var(--text-muted) !important;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  transition: color 0.15s;
+  padding-left: 0.85rem !important;
+  padding-right: 0.85rem !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--gold) !important;
+}
+
+.navbar-toggler {
+  border-color: rgba(212, 163, 68, 0.35);
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(212,163,68,0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* ── Page header (full-width dark banner, home page) ── */
+.page-header {
+  background-color: var(--navy);
+  background-image:
+    radial-gradient(ellipse 70% 80% at 50% 120%, rgba(212, 163, 68, 0.08) 0%, transparent 70%),
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.035) 39px, rgba(255,255,255,0.035) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.035) 39px, rgba(255,255,255,0.035) 40px);
+  padding: 4rem 0 3.25rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.28);
+}
+
+.label-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+
+.page-header h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.15;
+  margin: 0 0 0.85rem 0;
+}
+
+.page-header .sub {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 600px;
+  margin: 0 0 1.75rem 0;
+}
+
+.btn-gold {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0.55rem 1.2rem;
+  border-radius: 6px;
+  text-decoration: none;
+  border: none;
+  transition: opacity 0.15s;
+}
+
+.btn-gold:hover {
+  opacity: 0.88;
+  color: var(--navy);
+}
+
+.btn-outline-cream {
+  display: inline-block;
+  border: 1.5px solid rgba(245, 240, 232, 0.3);
+  color: var(--cream);
+  font-size: 14px;
+  padding: 0.55rem 1.2rem;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.btn-outline-cream:hover {
+  border-color: var(--cream);
+  color: var(--cream);
+}
+
+/* ── Section header (card style, interior pages) ── */
+.section-header {
+  background: var(--navy);
+  background-image:
+    radial-gradient(ellipse 60% 120% at 0% 50%, rgba(212, 163, 68, 0.07) 0%, transparent 65%),
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px);
+  border-radius: 12px;
+  padding: 2.25rem 2rem 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.section-header .label-tag {
+  color: var(--gold);
+}
+
+.section-header h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.15;
+  margin: 0 0 0.75rem 0;
+}
+
+.section-header p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 620px;
+  margin: 0;
+}
+
+/* ── Editorial cards (course cards) ── */
+.editorial-card {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  height: 100%;
+  box-shadow: 0 2px 8px rgba(22, 34, 53, 0.08), 0 1px 2px rgba(22, 34, 53, 0.06);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.editorial-card:hover {
+  box-shadow: 0 8px 32px rgba(22, 34, 53, 0.16), 0 2px 8px rgba(22, 34, 53, 0.08);
+  transform: translateY(-2px);
+}
+
+.editorial-card-header {
+  background: var(--navy);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.editorial-badge {
+  background: var(--gold);
+  color: var(--navy);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.editorial-card-header h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  color: var(--cream);
+  font-weight: 700;
+  margin: 0;
+}
+
+.editorial-card-body {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.editorial-card-body p {
+  font-size: 13.5px;
+  color: var(--text-link);
+  line-height: 1.65;
+  margin: 0 0 1rem 0;
+}
+
+.card-cta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.card-cta:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+a.card-link {
+  text-decoration: none;
+  display: block;
+  height: 100%;
+}
+
+/* ── Unit list cards ── */
+.unit-card {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(22, 34, 53, 0.07), 0 1px 2px rgba(22, 34, 53, 0.05);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.unit-card:hover {
+  box-shadow: 0 6px 24px rgba(22, 34, 53, 0.14), 0 2px 6px rgba(22, 34, 53, 0.07);
+  transform: translateY(-2px);
+}
+
+.unit-card-header {
+  background: var(--navy);
+  padding: 0.875rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.unit-num {
+  background: var(--gold);
+  color: var(--navy);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.unit-card-header h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.025rem;
+  color: var(--cream);
+  font-weight: 700;
+  margin: 0;
+  flex: 1;
+}
+
+.unit-card-arrow {
+  font-size: 13px;
+  color: var(--steel);
+  flex-shrink: 0;
+}
+
+.unit-card-body {
+  padding: 0.85rem 1.5rem;
+  background: var(--parchment-dark);
+  font-size: 13px;
+  color: var(--text-link);
+  line-height: 1.6;
+}
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+  font-size: 12.5px;
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumb-item a {
+  color: var(--steel);
+  text-decoration: none;
+}
+
+.breadcrumb-item a:hover {
+  color: var(--gold);
+}
+
+.breadcrumb-item.active {
+  color: var(--text-muted);
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--text-muted);
+}
+
+/* ── Syllabus blocks ── */
+.syllabus-block {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.syllabus-block-header {
+  background: var(--navy);
+  padding: 0.75rem 1.5rem;
+}
+
+.syllabus-block-header h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+  color: var(--cream);
+  font-weight: 700;
+  margin: 0;
+}
+
+.syllabus-block-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.syllabus-block-body p,
+.syllabus-block-body li {
+  font-size: 14px;
+  color: var(--text-link);
+  line-height: 1.75;
+  margin-bottom: 0;
+}
+
+.syllabus-block-body ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.grade-table {
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.grade-table th {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  padding: 0 2rem 0.5rem 0;
+  text-align: left;
+}
+
+.grade-table td {
+  padding: 0.3rem 2rem 0.3rem 0;
+  color: var(--text-link);
+  border-bottom: 1px solid var(--border);
+}
+
+.grade-table tr:last-child td {
+  border-bottom: none;
+}
+
+.grade-table td:last-child {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ── Schedule table ── */
+.table-wrap {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.editorial-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin: 0;
+}
+
+.editorial-table thead tr {
+  background: var(--navy);
+}
+
+.editorial-table thead th {
+  padding: 0.875rem 1.25rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--cream);
+  text-align: left;
+}
+
+.editorial-table tbody tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.editorial-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.editorial-table tbody tr:hover {
+  background: var(--parchment-dark);
+}
+
+.editorial-table tbody td,
+.editorial-table tbody th {
+  padding: 0.875rem 1.25rem;
+  color: var(--text-link);
+}
+
+.editorial-table tbody th {
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+/* ── Resource cards ── */
+.resource-card {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  height: 100%;
+}
+
+.resource-card-header {
+  background: var(--navy);
+  padding: 0.875rem 1.5rem;
+}
+
+.resource-card-header h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.9375rem;
+  color: var(--cream);
+  font-weight: 700;
+  margin: 0;
+}
+
+.resource-card-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.resource-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 13.5px;
+  color: var(--text-link);
+  text-decoration: none;
+  margin-bottom: 0.65rem;
+  line-height: 1.45;
+}
+
+.resource-link:last-child {
+  margin-bottom: 0;
+}
+
+.resource-link .link-arrow {
+  color: var(--steel);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.resource-link:hover {
+  color: var(--navy);
+}
+
+.resource-link:hover .link-arrow {
+  color: var(--gold);
+}
+
+/* ── About page ── */
+.quick-links-card {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.quick-links-header {
+  background: var(--navy);
+  padding: 0.75rem 1.25rem;
+}
+
+.quick-links-header span {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+}
+
+.quick-links-body {
+  padding: 0.5rem 1.25rem;
+}
+
+.quick-links-body a {
+  display: block;
+  font-size: 13.5px;
+  color: var(--text-link);
+  text-decoration: none;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.quick-links-body a:last-child {
+  border-bottom: none;
+}
+
+.quick-links-body a:hover {
+  color: var(--navy);
+}
+
+.body-copy h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.15rem;
+  color: var(--navy);
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.body-copy p,
+.body-copy li {
+  font-size: 14px;
+  color: var(--text-link);
+  line-height: 1.75;
+}
+
+/* ── Home page blurb row ── */
+.blurb-row .blurb-heading {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+
+.blurb-row p {
+  font-size: 14px;
+  color: var(--text-link);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.blurb-row a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.blurb-row a:hover {
+  text-decoration: underline;
+}
+
+/* ── Footer ── */
+.site-footer {
+  background-color: var(--navy);
+  border-top: 1px solid rgba(212, 163, 68, 0.12);
+  padding: 2rem 0;
+  margin-top: 4rem;
+}
+
+.site-footer .footer-brand {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  color: var(--cream);
+  font-size: 1rem;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.site-footer p {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--steel);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--gold);
+}

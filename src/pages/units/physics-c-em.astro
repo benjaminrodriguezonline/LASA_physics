@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const units = [
+  { num: 1, title: 'Electrostatics', topics: 'Charge, Coulomb\'s law, electric fields & potentials from distributions.' },
+  { num: 2, title: 'Conductors, Capacitors, Dielectrics', topics: 'Conductor behavior, capacitance, energy storage, dielectrics.' },
+  { num: 3, title: 'Electric Circuits', topics: 'DC circuits, Kirchhoff\'s laws, RC circuits with calculus.' },
+  { num: 4, title: 'Magnetic Fields', topics: 'Forces on charges/currents, Biot–Savart, Ampère\'s law.' },
+  { num: 5, title: 'Electromagnetism', topics: 'Faraday\'s law, induction, inductance, RL & LC circuits, Maxwell\'s equations.' },
+];
+---
+
+<BaseLayout title="AP Physics C: E&M Units" active="units">
+  <div class="container my-5">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/units/">Units</a></li>
+        <li class="breadcrumb-item active" aria-current="page">AP Physics C: E&amp;M</li>
+      </ol>
+    </nav>
+
+    <div class="section-header">
+      <div class="label-tag">AP Physics C: E&amp;M &middot; Calculus-based</div>
+      <h1>Unit Overview</h1>
+      <p>Calculus-based electricity and magnetism.</p>
+    </div>
+
+    {units.map((u) => (
+      <a href="#" class="card-link">
+        <div class="unit-card">
+          <div class="unit-card-header">
+            <span class="unit-num">{u.num}</span>
+            <h2>{u.title}</h2>
+            <span class="unit-card-arrow">&rarr;</span>
+          </div>
+          <div class="unit-card-body">{u.topics}</div>
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

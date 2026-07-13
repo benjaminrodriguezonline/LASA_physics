@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const courses = [
+  {
+    href: '/units/physics-1/',
+    badge: 'P1',
+    title: 'AP Physics 1',
+    blurb: 'Algebra-based mechanics, energy, momentum, rotation, simple harmonic motion, and waves.',
+  },
+  {
+    href: '/units/physics-2/',
+    badge: 'P2',
+    title: 'AP Physics 2',
+    blurb: 'Algebra-based fluids, thermodynamics, electricity & magnetism, optics, and modern physics.',
+  },
+  {
+    href: '/units/physics-c-mechanics/',
+    badge: 'CM',
+    title: 'AP Physics C: Mechanics',
+    blurb: 'Calculus-based mechanics with deeper treatment of dynamics, energy, momentum, and rotation.',
+  },
+  {
+    href: '/units/physics-c-em/',
+    badge: 'CE',
+    title: 'AP Physics C: E&M',
+    blurb: 'Calculus-based electricity & magnetism: Gauss\'s law, circuits, induction, Maxwell\'s equations.',
+  },
+];
+---
+
+<BaseLayout title="LASA AP Physics" active="home">
+  <section class="page-header">
+    <div class="container">
+      <div class="label-tag">AP Physics &middot; All Courses</div>
+      <h1>LASA Physics</h1>
+      <p class="sub">
+        Course materials, unit-by-unit guides, syllabus, schedule, and resources for AP Physics 1, 2,
+        C: Mechanics, and C: E&amp;M — all in one place.
+      </p>
+      <div class="d-flex gap-2 flex-wrap">
+        <a class="btn-gold" href="/units/">Browse units</a>
+        <a class="btn-outline-cream" href="/syllabus/">Read the syllabus</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="row g-4 mb-5">
+      {courses.map((c) => (
+        <div class="col-md-6">
+          <a href={c.href} class="card-link">
+            <div class="editorial-card">
+              <div class="editorial-card-header">
+                <span class="editorial-badge">{c.badge}</span>
+                <h2>{c.title}</h2>
+              </div>
+              <div class="editorial-card-body">
+                <p>{c.blurb}</p>
+                <span class="card-cta">View units &rarr;</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <div class="row g-4 mb-5 blurb-row">
+      <div class="col-md-4">
+        <div class="blurb-heading">Stay on schedule</div>
+        <p>
+          The <a href="/schedule/">weekly schedule</a> lays out readings, problem sets, labs, and exam dates.
+        </p>
+      </div>
+      <div class="col-md-4">
+        <div class="blurb-heading">Practice deliberately</div>
+        <p>
+          Find problem sets, past FRQs, and review videos in <a href="/resources/">Resources</a>.
+        </p>
+      </div>
+      <div class="col-md-4">
+        <div class="blurb-heading">Know the rules</div>
+        <p>
+          Grading, expectations, and lab policies live in the <a href="/syllabus/">syllabus</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const weeks = [
+  { week: 1, topic: 'Course intro — measurement, units, vectors', assignment: 'Problem set 1' },
+  { week: 2, topic: 'Kinematics in 1D', assignment: 'Lab: motion sensors' },
+  { week: 3, topic: 'Kinematics in 2D, projectiles', assignment: 'Problem set 2' },
+  { week: 4, topic: 'Newton\'s laws — forces & free-body diagrams', assignment: 'Quiz 1' },
+  { week: 5, topic: 'Friction, inclines, systems', assignment: 'Problem set 3' },
+  { week: 6, topic: 'Work, energy, conservation', assignment: 'Lab: energy on an air track' },
+];
+---
+
+<BaseLayout title="Schedule | AP Physics" active="schedule">
+  <div class="container my-5">
+    <div class="section-header">
+      <div class="label-tag">Course Calendar</div>
+      <h1>Weekly schedule</h1>
+      <p>
+        A rough pacing guide — adjust to your section's calendar. Replace these rows with your full year.
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="editorial-table">
+        <thead>
+          <tr>
+            <th>Week</th>
+            <th>Topic</th>
+            <th>Assignment / Lab</th>
+          </tr>
+        </thead>
+        <tbody>
+          {weeks.map((w) => (
+            <tr>
+              <th scope="row">Week {w.week}</th>
+              <td>{w.topic}</td>
+              <td>{w.assignment}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

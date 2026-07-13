@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const units = [
+  { num: 1, title: 'Kinematics', topics: 'Calculus-based 1D & 2D motion; derivatives & integrals of position.' },
+  { num: 2, title: 'Newton\'s Laws of Motion', topics: 'Forces, drag, differential equations of motion.' },
+  { num: 3, title: 'Work, Energy, and Power', topics: 'Path integrals of force; potential energy curves.' },
+  { num: 4, title: 'Systems of Particles and Linear Momentum', topics: 'Center of mass, momentum, variable-mass systems.' },
+  { num: 5, title: 'Rotation', topics: 'Torque, moment of inertia (integration), angular momentum.' },
+  { num: 6, title: 'Oscillations', topics: 'SHM as a differential equation; springs, pendulums, damping.' },
+  { num: 7, title: 'Gravitation', topics: 'Newton\'s law of gravitation, orbits, Kepler\'s laws, energy in orbits.' },
+];
+---
+
+<BaseLayout title="AP Physics C: Mechanics Units" active="units">
+  <div class="container my-5">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/units/">Units</a></li>
+        <li class="breadcrumb-item active" aria-current="page">AP Physics C: Mechanics</li>
+      </ol>
+    </nav>
+
+    <div class="section-header">
+      <div class="label-tag">AP Physics C: Mechanics &middot; Calculus-based</div>
+      <h1>Unit Overview</h1>
+      <p>Calculus-based mechanics.</p>
+    </div>
+
+    {units.map((u) => (
+      <a href="#" class="card-link">
+        <div class="unit-card">
+          <div class="unit-card-header">
+            <span class="unit-num">{u.num}</span>
+            <h2>{u.title}</h2>
+            <span class="unit-card-arrow">&rarr;</span>
+          </div>
+          <div class="unit-card-body">{u.topics}</div>
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

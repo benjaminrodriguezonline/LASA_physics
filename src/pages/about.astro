@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About | AP Physics" active="about">
+  <div class="container my-5">
+    <div class="row g-5">
+      <div class="col-lg-8">
+        <div class="section-header">
+          <div class="label-tag">Course Information</div>
+          <h1>About this course</h1>
+          <p>
+            Supporting students enrolled in AP Physics 1, AP Physics 2, AP Physics C: Mechanics,
+            and AP Physics C: Electricity &amp; Magnetism.
+          </p>
+        </div>
+
+        <div class="body-copy">
+          <h2>What you'll find here</h2>
+          <ul>
+            <li>Per-unit pages with learning objectives and links to readings, problem sets, and labs.</li>
+            <li>The course syllabus and grading policies.</li>
+            <li>A weekly schedule of readings, assignments, and assessments.</li>
+            <li>A curated set of outside resources for practice and review.</li>
+          </ul>
+
+          <h2>Contact</h2>
+          <p>
+            For questions about course logistics, please email your instructor. For technical issues with
+            this site, file an issue in the project repository.
+          </p>
+        </div>
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="quick-links-card">
+          <div class="quick-links-header">
+            <span>Quick links</span>
+          </div>
+          <div class="quick-links-body">
+            <a href="/syllabus/">Syllabus</a>
+            <a href="/schedule/">Weekly schedule</a>
+            <a href="/units/">All units</a>
+            <a href="/resources/">Resources</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

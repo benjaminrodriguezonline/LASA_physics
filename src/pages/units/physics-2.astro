@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const units = [
+  { num: 1, title: 'Fluids', topics: 'Density, pressure, buoyancy, continuity, Bernoulli.' },
+  { num: 2, title: 'Thermodynamics', topics: 'Heat, kinetic theory, laws of thermodynamics, PV diagrams.' },
+  { num: 3, title: 'Electric Force, Field, and Potential', topics: 'Coulomb\'s law, fields, potential, capacitors.' },
+  { num: 4, title: 'Electric Circuits', topics: 'Ohm\'s law, resistors, Kirchhoff\'s laws, RC circuits.' },
+  { num: 5, title: 'Magnetism and Electromagnetic Induction', topics: 'Magnetic fields, forces on charges/currents, induction.' },
+  { num: 6, title: 'Geometric and Physical Optics', topics: 'Reflection, refraction, lenses, interference, diffraction.' },
+  { num: 7, title: 'Quantum, Atomic, and Nuclear Physics', topics: 'Photoelectric effect, atomic models, radioactive decay.' },
+];
+---
+
+<BaseLayout title="AP Physics 2 Units" active="units">
+  <div class="container my-5">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/units/">Units</a></li>
+        <li class="breadcrumb-item active" aria-current="page">AP Physics 2</li>
+      </ol>
+    </nav>
+
+    <div class="section-header">
+      <div class="label-tag">AP Physics 2 &middot; Algebra-based</div>
+      <h1>Unit Overview</h1>
+      <p>Algebra-based physics, second year.</p>
+    </div>
+
+    {units.map((u) => (
+      <a href="#" class="card-link">
+        <div class="unit-card">
+          <div class="unit-card-header">
+            <span class="unit-num">{u.num}</span>
+            <h2>{u.title}</h2>
+            <span class="unit-card-arrow">&rarr;</span>
+          </div>
+          <div class="unit-card-body">{u.topics}</div>
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>
